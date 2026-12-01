@@ -1,6 +1,10 @@
-from django.http import JsonResponse
-from .models import Livros
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .models import Livro
+from .serializers import LivroSerializer
 
+@api_view(['GET'])
 def listar_livros(request):
-    livros = Livros.objects.all().values('id','titulo', 'autor', 'genero', 'ano_publicacao')
-    return JsonResponse(list(livros), safe=False)
+    livros = Livro.objects.all()
+    serializer = LivroSerializer(livros, many=True)
+    return Response(serializer.data)
