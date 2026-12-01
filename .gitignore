@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+# Variáveis de ambiente
+.env
+
+# Dump do banco (tem dados pessoais e senhas)
+dados.json
